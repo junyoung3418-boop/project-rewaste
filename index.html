@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Re-waste 앱 시제품</title><meta name="claude:search" content="Re-waste 전자제품 수리 앱 시제품입니다. 수리 바우처 계산, 부품 은행, 수리 교육 신청을 체험할 수 있습니다. 흰 바탕에 파랑·보라 화살표 로고를 씁니다.">
+<style>
+:root{--g:linear-gradient(90deg,#196eff,#8c2de1);--ink:#14141a;--sub:#55555f;--line:#e6e6ef;--soft:#f5f5fb;--pt:#4f46e5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.7;word-break:keep-all}
+#start{position:fixed;inset:0;z-index:9;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+#start img{width:100%;max-width:340px}
+#start h1{font-size:28px;line-height:1.4;margin:40px 0 8px}
+#start p{color:var(--sub)}
+#start button{width:100%;max-width:340px;margin-top:56px;padding:17px;font-size:18px}
+[hidden]{display:none!important}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);text-align:center;padding:8px}
+header img{height:56px;vertical-align:middle}
+main{max-width:440px;margin:auto;padding:8px 22px 110px}
+section{display:none}section.on{display:block}
+h2{font-size:24px;line-height:1.4;margin:28px 0 6px}
+h3{font-size:18px;line-height:1.45;margin-bottom:6px}
+.lead,p{color:var(--sub)}.card b,li{color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+.hero{background:var(--soft);border:0}
+.stats{list-style:none}.stats li{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--sub)}
+.stats b{font-size:24px;color:var(--pt)}
+.go{display:flex;gap:14px;align-items:flex-start;cursor:pointer;width:100%;text-align:left;background:#fff;color:var(--ink);font-weight:400}
+.go i{flex:none;width:34px;height:34px;border-radius:10px;background:var(--g);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center}
+.go span{display:block}.go small{display:block;font-size:15px;color:var(--sub)}
+ul.check{list-style:none}ul.check li{padding:10px 0 10px 28px;position:relative;border-bottom:1px solid var(--line)}
+ul.check li::before{content:"✓";position:absolute;left:2px;color:var(--pt);font-weight:700}
+button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:13px 16px;background:var(--g);color:#fff;cursor:pointer}
+button.go{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;color:var(--ink);font-weight:400;margin:12px 0}
+button.go b{display:block}
+button.w{width:100%;margin-top:14px}button:disabled{opacity:.45}
+label{display:block;font-weight:700;font-size:14px;margin-top:12px}
+input,select{font:inherit;width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row small{color:var(--sub);font-size:14px}
+.row button{padding:8px 16px;font-size:14px;flex:none}
+.note{font-size:14px;color:var(--sub);margin-top:8px}
+#res{font-size:18px;margin-top:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center}
+nav button{flex:1;max-width:88px;background:none;color:var(--sub);font-size:13px;border-radius:0;padding:16px 2px 20px}
+nav button.on{color:var(--pt);box-shadow:inset 0 3px var(--pt)}
+.pic{display:block;width:100%;height:auto;margin:16px 0;font-family:inherit}
+article{scroll-margin-top:84px;border-top:8px solid var(--soft);margin:36px -22px 0;padding:28px 22px 0}
+.band{background:var(--g);color:#fff;border-radius:18px;padding:20px}.band em{font-style:normal;font-size:14px;font-weight:700}.band h3{font-size:22px;margin:2px 0}
+h4{font-size:18px;margin:28px 0 6px}
+.steps{list-style:none}.steps li{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:12px;margin:10px 0;position:relative}
+.steps li+li::before{content:"▼";position:absolute;top:-16px;left:30px;font-size:11px;color:var(--pt)}
+.steps svg{width:58px;height:58px;flex:none}.steps b{display:block}.steps span{display:block;font-size:14px;color:var(--sub);line-height:1.5}
+.eff{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0}
+.eff div{border:1px solid var(--line);border-radius:16px;padding:12px 4px}.eff svg{width:60px;height:60px}.eff b{display:block;font-size:14px}
+.chips,.sub{display:flex;gap:8px;margin:14px 0 0}.chips button,.sub button{flex:1;background:var(--soft);color:var(--ink);font-size:14px;padding:11px 4px}
+.sub{margin-top:20px}.sub button.on{background:var(--g);color:#fff}
+article button.w{margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tags span{border:1.5px solid var(--pt);color:var(--pt);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+#start{transition:opacity .5s}#start.out{opacity:0;pointer-events:none}
+#start img{animation:pop .8s ease-out both}@keyframes pop{from{opacity:0;transform:scale(.85)}}
+@media (prefers-reduced-motion:reduce){#start img{animation:none}}
+.chips button.on{background:var(--g);color:#fff}#learn article{margin-top:22px}
+.info{margin:10px 0}.info div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55}.info dt{flex:none;width:34px;font-weight:700;color:var(--pt)}
+#sheet{position:fixed;inset:0;z-index:8;background:#fff;overflow-y:auto}#sheet .box{max-width:440px;margin:auto;padding:24px 22px 40px}
+.sum{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:700}
+.terms{padding-left:0;list-style:none}.terms li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.6}.terms b{display:block}
+.agree{display:flex;gap:10px;align-items:center;font-size:15px;margin:14px 0}.agree input{width:22px;height:22px;margin:0;flex:none;accent-color:#4f46e5}
+button.sec{background:var(--soft);color:var(--ink)}
+.info.wide dt{width:68px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.cats button{background:var(--soft);color:var(--ink);font-size:14px;padding:8px 14px;border-radius:999px}.cats button.on{background:var(--g);color:#fff}
+#parts .row button.pname{flex:1;text-align:left;background:none;color:var(--ink);font-size:16px;font-weight:400;padding:0;border-radius:0}.pname em{font-style:normal;font-size:12px;font-weight:700;color:var(--pt);margin-left:4px}.shot{background:var(--soft);border-radius:16px;padding:14px;margin:8px 0}.shot svg{display:block;width:100%;max-width:280px;margin:auto}
+#log{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+#log .row,#log>p{background:var(--g);color:#fff;border:0;border-radius:18px;padding:18px 20px;font-weight:700}
+#log .row button.sec{background:#fff;color:var(--pt)}
+#log .row button.act{flex:1;display:flex;align-items:center;gap:14px;text-align:left;background:none;padding:0;border-radius:0;font-size:16px;color:#fff}
+.act i{flex:none;width:64px;height:64px;background:#fff;border-radius:14px;display:grid;place-items:center;padding:6px}.act i svg{width:100%;height:100%}
+.act small{display:block;color:#fff;font-size:13px;font-weight:400}#log .row{padding:14px}
+.detail{border:2px solid var(--pt);border-radius:16px;padding:4px 16px;margin-top:-6px}.detail .info.wide dt{width:68px}
+#cartbtn{position:absolute;right:max(16px,calc(50% - 204px));top:14px;width:44px;height:44px;padding:9px;background:var(--soft);color:var(--ink)}#cartbtn svg{width:100%;height:100%;display:block}
+#cnum{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--pt);color:#fff;font-size:12px;line-height:20px}
+.item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.item i{flex:none;width:72px;background:var(--soft);border-radius:12px;padding:6px}.item i svg{display:block;width:100%}.item span{flex:1;line-height:1.5}.item small{display:block;color:var(--sub)}.item button{padding:8px 14px;font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-weight:700}.total b{font-size:24px;color:var(--pt)}.empty{padding:28px 0;text-align:center}
+.trk{display:block;margin-top:8px}.bar{display:flex;gap:4px}.bar span{flex:1;font-size:11px;line-height:1.4;text-align:center;padding-top:8px;border-top:4px solid #d9d9e6;color:var(--sub);font-weight:400}
+.bar .done{border-color:var(--pt);color:var(--pt);font-weight:700}.bar .now{border-color:var(--pt);color:var(--pt);font-weight:700;animation:blink 1s infinite}@keyframes blink{50%{opacity:.35}}
+.when{display:block;font-size:12px;font-weight:400;margin-top:4px}
+.act .bar span{border-color:rgba(255,255,255,.35);color:rgba(255,255,255,.8)}.act .bar .done,.act .bar .now{border-color:#fff;color:#fff}.act i{width:52px;height:52px}
+.bar span{white-space:nowrap}.act .bar span{font-size:10px}#log .row{gap:8px}
+.live{margin:0 0 14px}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:408px;margin:auto;z-index:10;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-weight:700;text-align:center}
+@media (prefers-reduced-motion:reduce){.bar .now{animation:none}}
+.picks{margin:10px 0 4px}#derr{color:#d22;font-weight:700}
+</style></head><body>
+<div id="start"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDAgMTA4MCA2MDAiIHdpZHRoPSIyMTYwIiBoZWlnaHQ9IjEyMDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTAwIiB5MT0iMCIgeDI9IjExMDAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxOTZlZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YzJkZTEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTEwMCAxODhWMTI3TDE1NyA3MEgxMDEwVjQxTDExMDAgOThMMTAxMCAxNTVWMTI2SDE4MEwxNTYgMTUwVjE4OFoiLz4KPHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTExMDAgNDEyVjQ3M0wxMDQzIDUzMEgxOTBWNTU5TDEwMCA1MDJMMTkwIDQ0NVY0NzRIMTAyMEwxMDQ0IDQ1MFY0MTJaIi8+CjxtYXNrIGlkPSJtIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSI2MCIgeT0iMCIgd2lkdGg9IjEwODAiIGhlaWdodD0iNjAwIj48cmVjdCB3aWR0aD0iMjAwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSIjZmZmIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDM3MS4xNykgc2NhbGUoMC45ODU5NCkgdHJhbnNsYXRlKC0xMDAgLTM3Mi41KSIgZD0iTTEzNi41IDMxOEgyNTBWMzc2SDEzNi41WiIgZmlsbD0iIzAwMCIvPjwvbWFzaz48ZyBtYXNrPSJ1cmwoI20pIj48ZyBmaWxsPSIjMGIwYjBmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4Ny40OCAzNzEuMTcpIHNjYWxlKDAuMjAxOTEgLTAuMjAxOTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIwIDAgMjc0IDI2NUgyMzNWMEg2MlY3MDJIMzQ5UTQzMiA3MDIgNDkwLjUgNjczLjBRNTQ5IDY0NCA1NzguMCA1OTMuNVE2MDcgNTQzIDYwNyA0ODFRNjA3IDQxMSA1NjcuNSAzNTYuMFE1MjggMzAxIDQ1MSAyNzhMNjEzIDBaTTIzMyAzODZIMzM5UTM4NiAzODYgNDA5LjUgNDA5LjBRNDMzIDQzMiA0MzMgNDc0UTQzMyA1MTQgNDA5LjUgNTM3LjBRMzg2IDU2MCAzMzkgNTYwSDIzM1oiLz48L2c+PC9nPjxnIGZpbGw9IiMwYjBiMGYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg3LjQ4IDM3MS4xNykgc2NhbGUoMC4yMDE5MSAtMC4yMDE5MSkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyMS42MjIgMCkiIGQ9Ik01ODUgMjM4SDE5OFEyMDIgMTg2IDIzMS41IDE1OC41UTI2MSAxMzEgMzA0IDEzMVEzNjggMTMxIDM5MyAxODVINTc1UTU2MSAxMzAgNTI0LjUgODYuMFE0ODggNDIgNDMzLjAgMTcuMFEzNzggLTggMzEwIC04UTIyOCAtOCAxNjQuMCAyNy4wUTEwMCA2MiA2NC4wIDEyNy4wUTI4IDE5MiAyOCAyNzlRMjggMzY2IDYzLjUgNDMxLjBROTkgNDk2IDE2My4wIDUzMS4wUTIyNyA1NjYgMzEwIDU2NlEzOTEgNTY2IDQ1NC4wIDUzMi4wUTUxNyA0OTggNTUyLjUgNDM1LjBRNTg4IDM3MiA1ODggMjg4UTU4OCAyNjQgNTg1IDIzOFpNNDEzIDMzM1E0MTMgMzc3IDM4My4wIDQwMy4wUTM1MyA0MjkgMzA4IDQyOVEyNjUgNDI5IDIzNS41IDQwNC4wUTIwNiAzNzkgMTk5IDMzM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzM3LjYyMTk5OTk5OTk5OTggMCkiIGQ9Ik00OTIgNDIyVjI4MEg1MlY0MjJaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkxNy42MjE5OTk5OTk5OTk4IDApIiBkPSJNODYzIDU1OCA3MTIgMEg1MjNMNDM1IDM2MkwzNDQgMEgxNTZMNCA1NThIMTc1TDI1NCAxNTlMMzQ4IDU1OEg1MjlMNjI0IDE2MUw3MDIgNTU4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3ODMuNjIyIDApIiBkPSJNMjc0IDU2NlEzMzMgNTY2IDM3Ny41IDU0Mi4wUTQyMiA1MTggNDQ2IDQ3OVY1NThINjE3VjBINDQ2Vjc5UTQyMSA0MCAzNzYuNSAxNi4wUTMzMiAtOCAyNzMgLThRMjA1IC04IDE0OS4wIDI3LjVROTMgNjMgNjAuNSAxMjguNVEyOCAxOTQgMjggMjgwUTI4IDM2NiA2MC41IDQzMS4wUTkzIDQ5NiAxNDkuMCA1MzEuMFEyMDUgNTY2IDI3NCA1NjZaTTMyNCA0MTdRMjczIDQxNyAyMzcuNSAzODAuNVEyMDIgMzQ0IDIwMiAyODBRMjAyIDIxNiAyMzcuNSAxNzguNVEyNzMgMTQxIDMyNCAxNDFRMzc1IDE0MSA0MTAuNSAxNzguMFE0NDYgMjE1IDQ0NiAyNzlRNDQ2IDM0MyA0MTAuNSAzODAuMFEzNzUgNDE3IDMyNCA0MTdaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ2Mi42MjIgMCkiIGQ9Ik0zMiAxODNIMjAxUTIwNCAxNTQgMjI4LjAgMTM2LjBRMjUyIDExOCAyODcgMTE4UTMxOSAxMTggMzM2LjUgMTMwLjVRMzU0IDE0MyAzNTQgMTYzUTM1NCAxODcgMzI5LjAgMTk4LjVRMzA0IDIxMCAyNDggMjI0UTE4OCAyMzggMTQ4LjAgMjUzLjVRMTA4IDI2OSA3OS4wIDMwMi41UTUwIDMzNiA1MCAzOTNRNTAgNDQxIDc2LjUgNDgwLjVRMTAzIDUyMCAxNTQuNSA1NDMuMFEyMDYgNTY2IDI3NyA1NjZRMzgyIDU2NiA0NDIuNSA1MTQuMFE1MDMgNDYyIDUxMiAzNzZIMzU0UTM1MCA0MDUgMzI4LjUgNDIyLjBRMzA3IDQzOSAyNzIgNDM5UTI0MiA0MzkgMjI2LjAgNDI3LjVRMjEwIDQxNiAyMTAgMzk2UTIxMCAzNzIgMjM1LjUgMzYwLjBRMjYxIDM0OCAzMTUgMzM2UTM3NyAzMjAgNDE2LjAgMzA0LjVRNDU1IDI4OSA0ODQuNSAyNTQuNVE1MTQgMjIwIDUxNSAxNjJRNTE1IDExMyA0ODcuNSA3NC41UTQ2MCAzNiA0MDguNSAxNC4wUTM1NyAtOCAyODkgLThRMjE2IC04IDE1OS4wIDE3LjBRMTAyIDQyIDY5LjAgODUuNVEzNiAxMjkgMzIgMTgzWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMjAuNjIyIDApIiBkPSJNMzczIDE0NVYwSDI4NlExOTMgMCAxNDEuMCA0NS41UTg5IDkxIDg5IDE5NFY0MTZIMjFWNTU4SDg5VjY5NEgyNjBWNTU4SDM3MlY0MTZIMjYwVjE5MlEyNjAgMTY3IDI3Mi4wIDE1Ni4wUTI4NCAxNDUgMzEyIDE0NVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDI2LjYyMTk5OTk5OTk5OSAwKSIgZD0iTTU4NSAyMzhIMTk4UTIwMiAxODYgMjMxLjUgMTU4LjVRMjYxIDEzMSAzMDQgMTMxUTM2OCAxMzEgMzkzIDE4NUg1NzVRNTYxIDEzMCA1MjQuNSA4Ni4wUTQ4OCA0MiA0MzMuMCAxNy4wUTM3OCAtOCAzMTAgLThRMjI4IC04IDE2NC4wIDI3LjBRMTAwIDYyIDY0LjAgMTI3LjBRMjggMTkyIDI4IDI3OVEyOCAzNjYgNjMuNSA0MzEuMFE5OSA0OTYgMTYzLjAgNTMxLjBRMjI3IDU2NiAzMTAgNTY2UTM5MSA1NjYgNDU0LjAgNTMyLjBRNTE3IDQ5OCA1NTIuNSA0MzUuMFE1ODggMzcyIDU4OCAyODhRNTg4IDI2NCA1ODUgMjM4Wk00MTMgMzMzUTQxMyAzNzcgMzgzLjAgNDAzLjBRMzUzIDQyOSAzMDggNDI5UTI2NSA0MjkgMjM1LjUgNDA0LjBRMjA2IDM3OSAxOTkgMzMzWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAgMzcxLjE3KSBzY2FsZSgwLjk4NTk0KSB0cmFuc2xhdGUoLTEwMCAtMzcyLjUpIj48cGF0aCBmaWxsPSIjMGIwYjBmIiBkPSJNMTM3IDMxOC4yTDE2NSAzMTYuNUwxNzkgMzE0LjZMMjEzLjEgMzMyLjZMMjIxLjIgMzIxLjFMMjMyLjYgMzY1LjhMMTg2LjcgMzcwLjNMMTk0LjggMzU4LjhaIi8+PC9nPjwvc3ZnPg==" alt="Re-waste"></div>
+<div id="app" hidden><header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDAgMTA4MCA2MDAiIHdpZHRoPSIyMTYwIiBoZWlnaHQ9IjEyMDAiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMTAwIiB5MT0iMCIgeDI9IjExMDAiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxOTZlZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4YzJkZTEiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTEwMCAxODhWMTI3TDE1NyA3MEgxMDEwVjQxTDExMDAgOThMMTAxMCAxNTVWMTI2SDE4MEwxNTYgMTUwVjE4OFoiLz4KPHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTExMDAgNDEyVjQ3M0wxMDQzIDUzMEgxOTBWNTU5TDEwMCA1MDJMMTkwIDQ0NVY0NzRIMTAyMEwxMDQ0IDQ1MFY0MTJaIi8+CjxtYXNrIGlkPSJtIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4PSI2MCIgeT0iMCIgd2lkdGg9IjEwODAiIGhlaWdodD0iNjAwIj48cmVjdCB3aWR0aD0iMjAwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSIjZmZmIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAwIDM3MS4xNykgc2NhbGUoMC45ODU5NCkgdHJhbnNsYXRlKC0xMDAgLTM3Mi41KSIgZD0iTTEzNi41IDMxOEgyNTBWMzc2SDEzNi41WiIgZmlsbD0iIzAwMCIvPjwvbWFzaz48ZyBtYXNrPSJ1cmwoI20pIj48ZyBmaWxsPSIjMGIwYjBmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4Ny40OCAzNzEuMTcpIHNjYWxlKDAuMjAxOTEgLTAuMjAxOTEpIj48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIiBkPSJNNDIwIDAgMjc0IDI2NUgyMzNWMEg2MlY3MDJIMzQ5UTQzMiA3MDIgNDkwLjUgNjczLjBRNTQ5IDY0NCA1NzguMCA1OTMuNVE2MDcgNTQzIDYwNyA0ODFRNjA3IDQxMSA1NjcuNSAzNTYuMFE1MjggMzAxIDQ1MSAyNzhMNjEzIDBaTTIzMyAzODZIMzM5UTM4NiAzODYgNDA5LjUgNDA5LjBRNDMzIDQzMiA0MzMgNDc0UTQzMyA1MTQgNDA5LjUgNTM3LjBRMzg2IDU2MCAzMzkgNTYwSDIzM1oiLz48L2c+PC9nPjxnIGZpbGw9IiMwYjBiMGYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg3LjQ4IDM3MS4xNykgc2NhbGUoMC4yMDE5MSAtMC4yMDE5MSkiPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcyMS42MjIgMCkiIGQ9Ik01ODUgMjM4SDE5OFEyMDIgMTg2IDIzMS41IDE1OC41UTI2MSAxMzEgMzA0IDEzMVEzNjggMTMxIDM5MyAxODVINTc1UTU2MSAxMzAgNTI0LjUgODYuMFE0ODggNDIgNDMzLjAgMTcuMFEzNzggLTggMzEwIC04UTIyOCAtOCAxNjQuMCAyNy4wUTEwMCA2MiA2NC4wIDEyNy4wUTI4IDE5MiAyOCAyNzlRMjggMzY2IDYzLjUgNDMxLjBROTkgNDk2IDE2My4wIDUzMS4wUTIyNyA1NjYgMzEwIDU2NlEzOTEgNTY2IDQ1NC4wIDUzMi4wUTUxNyA0OTggNTUyLjUgNDM1LjBRNTg4IDM3MiA1ODggMjg4UTU4OCAyNjQgNTg1IDIzOFpNNDEzIDMzM1E0MTMgMzc3IDM4My4wIDQwMy4wUTM1MyA0MjkgMzA4IDQyOVEyNjUgNDI5IDIzNS41IDQwNC4wUTIwNiAzNzkgMTk5IDMzM1oiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzM3LjYyMTk5OTk5OTk5OTggMCkiIGQ9Ik00OTIgNDIyVjI4MEg1MlY0MjJaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTkxNy42MjE5OTk5OTk5OTk4IDApIiBkPSJNODYzIDU1OCA3MTIgMEg1MjNMNDM1IDM2MkwzNDQgMEgxNTZMNCA1NThIMTc1TDI1NCAxNTlMMzQ4IDU1OEg1MjlMNjI0IDE2MUw3MDIgNTU4WiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3ODMuNjIyIDApIiBkPSJNMjc0IDU2NlEzMzMgNTY2IDM3Ny41IDU0Mi4wUTQyMiA1MTggNDQ2IDQ3OVY1NThINjE3VjBINDQ2Vjc5UTQyMSA0MCAzNzYuNSAxNi4wUTMzMiAtOCAyNzMgLThRMjA1IC04IDE0OS4wIDI3LjVROTMgNjMgNjAuNSAxMjguNVEyOCAxOTQgMjggMjgwUTI4IDM2NiA2MC41IDQzMS4wUTkzIDQ5NiAxNDkuMCA1MzEuMFEyMDUgNTY2IDI3NCA1NjZaTTMyNCA0MTdRMjczIDQxNyAyMzcuNSAzODAuNVEyMDIgMzQ0IDIwMiAyODBRMjAyIDIxNiAyMzcuNSAxNzguNVEyNzMgMTQxIDMyNCAxNDFRMzc1IDE0MSA0MTAuNSAxNzguMFE0NDYgMjE1IDQ0NiAyNzlRNDQ2IDM0MyA0MTAuNSAzODAuMFEzNzUgNDE3IDMyNCA0MTdaIi8+PHBhdGggdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQ2Mi42MjIgMCkiIGQ9Ik0zMiAxODNIMjAxUTIwNCAxNTQgMjI4LjAgMTM2LjBRMjUyIDExOCAyODcgMTE4UTMxOSAxMTggMzM2LjUgMTMwLjVRMzU0IDE0MyAzNTQgMTYzUTM1NCAxODcgMzI5LjAgMTk4LjVRMzA0IDIxMCAyNDggMjI0UTE4OCAyMzggMTQ4LjAgMjUzLjVRMTA4IDI2OSA3OS4wIDMwMi41UTUwIDMzNiA1MCAzOTNRNTAgNDQxIDc2LjUgNDgwLjVRMTAzIDUyMCAxNTQuNSA1NDMuMFEyMDYgNTY2IDI3NyA1NjZRMzgyIDU2NiA0NDIuNSA1MTQuMFE1MDMgNDYyIDUxMiAzNzZIMzU0UTM1MCA0MDUgMzI4LjUgNDIyLjBRMzA3IDQzOSAyNzIgNDM5UTI0MiA0MzkgMjI2LjAgNDI3LjVRMjEwIDQxNiAyMTAgMzk2UTIxMCAzNzIgMjM1LjUgMzYwLjBRMjYxIDM0OCAzMTUgMzM2UTM3NyAzMjAgNDE2LjAgMzA0LjVRNDU1IDI4OSA0ODQuNSAyNTQuNVE1MTQgMjIwIDUxNSAxNjJRNTE1IDExMyA0ODcuNSA3NC41UTQ2MCAzNiA0MDguNSAxNC4wUTM1NyAtOCAyODkgLThRMjE2IC04IDE1OS4wIDE3LjBRMTAyIDQyIDY5LjAgODUuNVEzNiAxMjkgMzIgMTgzWiIvPjxwYXRoIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwMjAuNjIyIDApIiBkPSJNMzczIDE0NVYwSDI4NlExOTMgMCAxNDEuMCA0NS41UTg5IDkxIDg5IDE5NFY0MTZIMjFWNTU4SDg5VjY5NEgyNjBWNTU4SDM3MlY0MTZIMjYwVjE5MlEyNjAgMTY3IDI3Mi4wIDE1Ni4wUTI4NCAxNDUgMzEyIDE0NVoiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0NDI2LjYyMTk5OTk5OTk5OSAwKSIgZD0iTTU4NSAyMzhIMTk4UTIwMiAxODYgMjMxLjUgMTU4LjVRMjYxIDEzMSAzMDQgMTMxUTM2OCAxMzEgMzkzIDE4NUg1NzVRNTYxIDEzMCA1MjQuNSA4Ni4wUTQ4OCA0MiA0MzMuMCAxNy4wUTM3OCAtOCAzMTAgLThRMjI4IC04IDE2NC4wIDI3LjBRMTAwIDYyIDY0LjAgMTI3LjBRMjggMTkyIDI4IDI3OVEyOCAzNjYgNjMuNSA0MzEuMFE5OSA0OTYgMTYzLjAgNTMxLjBRMjI3IDU2NiAzMTAgNTY2UTM5MSA1NjYgNDU0LjAgNTMyLjBRNTE3IDQ5OCA1NTIuNSA0MzUuMFE1ODggMzcyIDU4OCAyODhRNTg4IDI2NCA1ODUgMjM4Wk00MTMgMzMzUTQxMyAzNzcgMzgzLjAgNDAzLjBRMzUzIDQyOSAzMDggNDI5UTI2NSA0MjkgMjM1LjUgNDA0LjBRMjA2IDM3OSAxOTkgMzMzWiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDAgMzcxLjE3KSBzY2FsZSgwLjk4NTk0KSB0cmFuc2xhdGUoLTEwMCAtMzcyLjUpIj48cGF0aCBmaWxsPSIjMGIwYjBmIiBkPSJNMTM3IDMxOC4yTDE2NSAzMTYuNUwxNzkgMzE0LjZMMjEzLjEgMzMyLjZMMjIxLjIgMzIxLjFMMjMyLjYgMzY1LjhMMTg2LjcgMzcwLjNMMTk0LjggMzU4LjhaIi8+PC9nPjwvc3ZnPg==" alt="Re-waste"><button id="cartbtn" aria-label="장바구니"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.3 11h10.4L21 8H6.5"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><b id="cnum" hidden></b></button></header><main>
+<section id="home" class="on">
+<h2>고쳐 쓰는 사회를<br>함께 만들어요</h2>
+<p><b>Re-waste 시민모임</b>은 전자제품을 쉽게 고쳐 쓸 수 있는 사회를 위해 활동하는 시민단체입니다.</p>
+<h2>우리의 제안</h2>
+<button class="go" data-jump="l-voucher"><i>1</i><span><b>수리 바우처</b><small>수리비 일부를 정부가 지원해요</small></span></button>
+<button class="go" data-jump="l-bank"><i>2</i><span><b>부품 은행</b><small>쓸 만한 부품을 모아 다시 써요</small></span></button>
+<button class="go" data-jump="l-edu"><i>3</i><span><b>학교 수리 교육</b><small>직접 분해하고 고치며 배워요</small></span></button>
+</section>
+
+<section id="learn"><h2>3대 지원</h2><div class="chips"><button data-jump="l-voucher">수리 바우처</button><button data-jump="l-bank">부품 은행</button><button data-jump="l-edu">수리 교육</button></div><article id="l-voucher"><div class="band"><em>지원 1</em><h3>전자제품 수리 바우처</h3><span>수리비 부담 완화</span></div>
+<h4>바우처란?</h4><svg class="pic" viewBox="0 0 340 130" role="img" aria-label="수리비 30% 지원 바우처 이용권"><path fill="#196eff" d="M40 15H300V50a15 15 0 0 0 0 30V115H40V80a15 15 0 0 0 0 -30Z"/><path d="M230 22V108" stroke="#fff" stroke-width="2" stroke-dasharray="6 6"/><g fill="#fff" text-anchor="middle" font-weight="800"><text x="142" y="55" font-size="17">수리 바우처</text><text x="142" y="92" font-size="28">30% 지원</text><text x="258" y="60" font-size="13">최대</text><text x="258" y="82" font-size="18">5만 원</text></g></svg><dl class="info wide"><div><dt>뜻</dt><dd>정해진 용도에 쓰는 이용권</dd></div><div><dt>영어</dt><dd>voucher · 상품권, 할인권</dd></div><div><dt>용도</dt><dd>전자제품 수리비 결제</dd></div><div><dt>현금 차이</dt><dd>수리에만 사용 가능</dd></div><div><dt>지원</dt><dd>정부 · 수리비 30%, 최대 5만 원</dd></div><div><dt>대상</dt><dd>구입 3년 이상 제품</dd></div><div><dt>사용처</dt><dd>참여 수리점</dd></div><div><dt>나머지</dt><dd>본인 부담</dd></div></dl><h4>개요</h4><div class="tags"><span>고장 제품</span><span>정부 지원</span><span>수리비 일부</span></div><svg class="pic" viewBox="0 0 340 132" role="img" aria-label="고장 난 기기를 바우처로 수리해 다시 사용"><defs><linearGradient id="a1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#196eff"/><stop offset="1" stop-color="#8c2de1"/></linearGradient></defs><g transform="translate(52 56) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M4 -24L-5 -10L6 -4L-3 14" fill="none" stroke="#e5484d"/></g><text x="52" y="118" font-size="15" font-weight="700" fill="#14141a" text-anchor="middle">고장</text><path d="M95 51h18v-7l14 12-14 12v-7h-18z" fill="url(#a1)"/><g transform="translate(170 56) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -20H34V-6a7 7 0 0 0 0 14V22H-34V8a7 7 0 0 0 0 -14Z"/><text y="8" font-size="20" font-weight="800" text-anchor="middle" stroke="none" fill="#4f46e5">₩</text></g><text x="170" y="118" font-size="15" font-weight="700" fill="#14141a" text-anchor="middle">바우처 지원</text><path d="M213 51h18v-7l14 12-14 12v-7h-18z" fill="url(#a1)"/><g transform="translate(288 56) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M-12 -6L-3 3L13 -13" fill="none" stroke="#196eff" stroke-width="5"/></g><text x="288" y="118" font-size="15" font-weight="700" fill="#14141a" text-anchor="middle">다시 사용</text></svg><h4>진행 과정</h4><ol class="steps"><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M4 -24L-5 -10L6 -4L-3 14" fill="none" stroke="#e5484d"/></g></svg><div><b>① 고장 확인</b><span>대상: 일정 연식 이상</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle r="30"/><path d="M-13 13L5 -5M5 -5a10 10 0 0 1 12 -13l-7 7 6 6 7 -7a10 10 0 0 1 -13 12" fill="none"/></g></svg><div><b>② 수리 맡기기</b><span>수리점 · 고장 부위</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -20H34V-6a7 7 0 0 0 0 14V22H-34V8a7 7 0 0 0 0 -14Z"/><text y="8" font-size="20" font-weight="800" text-anchor="middle" stroke="none" fill="#4f46e5">₩</text></g></svg><div><b>③ 바우처 사용</b><span>수리비 일부 결제</span></div></li></ol><h4>비용 비교</h4><svg class="pic" viewBox="0 0 340 178" role="img" aria-label="수리비 10만 원 중 3만 원을 지원받아 7만 원을 부담"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#196eff"/><stop offset="1" stop-color="#8c2de1"/></linearGradient></defs><text x="90" y="18" font-size="14" font-weight="700" fill="#55555f" text-anchor="middle">지원 전</text><text x="250" y="18" font-size="14" font-weight="700" fill="#55555f" text-anchor="middle">바우처 사용</text><rect x="55" y="42" width="70" height="100" rx="6" fill="#d8d8e2"/><text x="90" y="97" font-size="15" font-weight="700" fill="#14141a" text-anchor="middle">10만 원</text><rect x="215" y="72" width="70" height="70" rx="6" fill="url(#b1)"/><text x="250" y="112" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">7만 원</text><rect x="215" y="42" width="70" height="28" rx="6" fill="none" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 4"/><text x="250" y="61" font-size="13" font-weight="700" fill="#4f46e5" text-anchor="middle">+3만 지원</text><path d="M30 143H310" stroke="#14141a" stroke-width="2"/><text x="170" y="170" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">내가 내는 수리비</text></svg><p class="note">3년 이상 제품 · 수리비의 30% · 최대 5만 원</p><h4>기대 효과</h4><div class="eff"><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -20H34V-6a7 7 0 0 0 0 14V22H-34V8a7 7 0 0 0 0 -14Z"/><text y="8" font-size="20" font-weight="800" text-anchor="middle" stroke="none" fill="#4f46e5">₩</text></g></svg><b>수리비 절감</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M-12 -6L-3 3L13 -13" fill="none" stroke="#196eff" stroke-width="5"/></g></svg><b>더 오래 사용</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 -16H20L16 28H-16Z"/><path d="M-26 -16H26M-8 -16V-24H8V-16M-6 -6V18M6 -6V18" fill="none"/></g></svg><b>폐기 감소</b></div></div><button class="w" data-go="voucher">바우처 참여하기</button></article><article id="l-bank"><div class="band"><em>지원 2</em><h3>폐전자제품 부품 은행</h3><span>부품 재사용</span></div>
+<h4>개요</h4><div class="tags"><span>폐기 제품</span><span>부품 분리·보관</span><span>저가·무료 제공</span></div><svg class="pic" viewBox="0 0 340 220" role="img" aria-label="고장 난 노트북에서 화면, 키보드, 배터리, 메인보드를 분리"><defs><linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#196eff"/><stop offset="1" stop-color="#8c2de1"/></linearGradient></defs><g transform="translate(170 105) scale(1.5)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M4 -24L-5 -10L6 -4L-3 14" fill="none" stroke="#e5484d"/></g><path d="M125 75L82 52" stroke="url(#b2)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M215 75L258 52" stroke="url(#b2)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M125 135L82 160" stroke="url(#b2)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><path d="M215 135L258 160" stroke="url(#b2)" stroke-width="3" stroke-dasharray="6 5" fill="none"/><g transform="translate(50 42) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-20" width="56" height="38" rx="3"/><path d="M-18 -10L-4 -10"/></g><text x="50" y="82" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">화면</text><g transform="translate(290 42) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-32" y="-16" width="64" height="32" rx="4"/><path d="M-22 -6h4M-8 -6h4M6 -6h4M19 -6h3M-16 7H16" fill="none"/></g><text x="290" y="82" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">키보드</text><g transform="translate(50 168) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-27" y="-15" width="50" height="30" rx="4"/><path d="M28 -6V6M-16 -6V6M-6 -6V6M4 -6V6" fill="none"/></g><text x="50" y="208" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">배터리</text><g transform="translate(290 166) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-20" y="-20" width="40" height="40" rx="5"/><rect x="-8" y="-8" width="16" height="16" fill="#4f46e5"/><path d="M-10 -20v-9M10 -20v-9M-10 20v9M10 20v9M-20 -10h-9M-20 10h-9M20 -10h9M20 10h9" fill="none"/></g><text x="290" y="208" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">메인보드</text></svg><h4>진행 과정</h4><ol class="steps"><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 -16H20L16 28H-16Z"/><path d="M-26 -16H26M-8 -16V-24H8V-16M-6 -6V18M6 -6V18" fill="none"/></g></svg><div><b>① 기기 수거</b><span>정부·지자체 수거 센터</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle r="30"/><path d="M-13 13L5 -5M5 -5a10 10 0 0 1 12 -13l-7 7 6 6 7 -7a10 10 0 0 1 -13 12" fill="none"/></g></svg><div><b>② 분리와 검사</b><span>사용 가능 부품 선별</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-30 -12L0 -26L30 -12V20L0 34L-30 20Z"/><path d="M-30 -12L0 2L30 -12M0 2V34" fill="none"/></g></svg><div><b>③ 분류해 보관</b><span>종류별 정리</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g></svg><div><b>④ 필요한 곳으로</b><span>수리업체 · 개인</span></div></li></ol><h4>기대 효과</h4><div class="eff"><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-20" y="-20" width="40" height="40" rx="5"/><rect x="-8" y="-8" width="16" height="16" fill="#4f46e5"/><path d="M-10 -20v-9M10 -20v-9M-10 20v9M10 20v9M-20 -10h-9M-20 10h-9M20 -10h9M20 10h9" fill="none"/></g></svg><b>자원 절약</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 -20H34V-6a7 7 0 0 0 0 14V22H-34V8a7 7 0 0 0 0 -14Z"/><text y="8" font-size="20" font-weight="800" text-anchor="middle" stroke="none" fill="#4f46e5">₩</text></g></svg><b>수리비 절감</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-20 -16H20L16 28H-16Z"/><path d="M-26 -16H26M-8 -16V-24H8V-16M-6 -6V18M6 -6V18" fill="none"/></g></svg><b>폐기물 감소</b></div></div><button class="w" data-go="bank">부품 찾아보기</button></article><article id="l-edu"><div class="band"><em>지원 3</em><h3>학교 연계 수리 교육</h3><span>체험형 수리 학습</span></div>
+<h4>개요</h4><div class="tags"><span>학교 교육</span><span>기본 수리</span><span>관리 방법</span></div><svg class="pic" viewBox="0 0 340 200" role="img" aria-label="전문 기술자와 학생들의 수리 수업"><defs><linearGradient id="b3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#196eff"/><stop offset="1" stop-color="#8c2de1"/></linearGradient></defs><rect x="70" y="8" width="200" height="88" rx="8" fill="url(#b3)"/><text x="170" y="36" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">수리 원리</text><g transform="translate(170 66) scale(0.65)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/></g><g transform="translate(36 70) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g><text x="36" y="120" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">전문 기술자</text><g transform="translate(90 135) scale(0.8)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g><g transform="translate(170 135) scale(0.8)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g><g transform="translate(250 135) scale(0.8)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g><path d="M50 160H290" stroke="#14141a" stroke-width="5" stroke-linecap="round"/><g transform="translate(130 158) scale(0.3)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-20" y="-20" width="40" height="40" rx="5"/><rect x="-8" y="-8" width="16" height="16" fill="#4f46e5"/><path d="M-10 -20v-9M10 -20v-9M-10 20v9M10 20v9M-20 -10h-9M-20 10h-9M20 -10h9M20 10h9" fill="none"/></g><g transform="translate(210 158) scale(0.3)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-20" y="-20" width="40" height="40" rx="5"/><rect x="-8" y="-8" width="16" height="16" fill="#4f46e5"/><path d="M-10 -20v-9M10 -20v-9M-10 20v9M10 20v9M-20 -10h-9M-20 10h-9M20 -10h9M20 10h9" fill="none"/></g><text x="170" y="190" font-size="14" font-weight="700" fill="#14141a" text-anchor="middle">학생들이 직접 분해·수리</text></svg><h4>진행 과정</h4><ol class="steps"><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-34 28V-6L0 -30L34 -6V28Z"/><path d="M-9 28V8H9V28" fill="none"/><circle cy="-8" r="7"/></g></svg><div><b>① 학교에서 신청</b><span>희망 학교</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle cy="-16" r="13"/><path d="M-22 28C-22 -8 22 -8 22 28Z"/></g></svg><div><b>② 전문가와 만남</b><span>전문 기술자 초청</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><path d="M-24 -6H18V12a20 18 0 0 1 -42 0Z"/><path d="M18 0h6a8 8 0 0 1 0 16h-8M-30 34H26M-10 -16q-6 -7 0 -14M5 -16q-6 -7 0 -14" fill="none"/></g></svg><div><b>③ 수리 카페 연계</b><span>지역 협력 학습</span></div></li><li><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle r="30"/><path d="M-13 13L5 -5M5 -5a10 10 0 0 1 12 -13l-7 7 6 6 7 -7a10 10 0 0 1 -13 12" fill="none"/></g></svg><div><b>④ 직접 분해·수리</b><span>원리 · 관리법</span></div></li></ol><p class="note">안전 수칙: 전원 끄기 · 전문가 동행</p><h4>기대 효과</h4><div class="eff"><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-28" y="-24" width="56" height="38" rx="4"/><path d="M-38 24L-28 14H28L38 24Z"/><path d="M-12 -6L-3 3L13 -13" fill="none" stroke="#196eff" stroke-width="5"/></g></svg><b>소비 습관 개선</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><rect x="-20" y="-20" width="40" height="40" rx="5"/><rect x="-8" y="-8" width="16" height="16" fill="#4f46e5"/><path d="M-10 -20v-9M10 -20v-9M-10 20v9M10 20v9M-20 -10h-9M-20 10h-9M20 -10h9M20 10h9" fill="none"/></g></svg><b>재활용 인식</b></div><div><svg viewBox="-44 -44 88 88" aria-hidden="true"><g transform="translate(0 0) scale(1)" stroke="#14141a" stroke-width="3.5" fill="#fff" stroke-linejoin="round" stroke-linecap="round"><circle r="30"/><path d="M-13 13L5 -5M5 -5a10 10 0 0 1 12 -13l-7 7 6 6 7 -7a10 10 0 0 1 -13 12" fill="none"/></g></svg><b>수리 자신감</b></div></div><button class="w" data-go="edu">교육 신청하기</button></article></section>
+
+<div class="sub" hidden><button data-go="voucher">수리 바우처</button><button data-go="bank">부품 은행</button><button data-go="edu">수리 교육</button></div>
+<section id="voucher">
+<h2>수리 바우처</h2><p>수리비 부담을 줄여, 버리지 않고 고쳐 쓰게 해요.</p>
+<div class="card hero"><h3>지원금 계산</h3><p class="note">수리를 맡기기 전에 지원금과 내 부담액을 미리 확인해요. 계산만으로는 신청되지 않아요.</p><label for="age">구입 시기</label><select id="age"><option value="0">3년 미만</option><option value="1" selected>3년 이상</option></select><label for="cost">예상 수리비 (원)</label><input id="cost" type="number" min="0" placeholder="예: 100000"><p id="res"></p><p class="note">3년 이상 제품 · 수리비의 30% · 최대 5만 원</p></div>
+<div class="card"><h3>제도 도입 서명</h3><dl class="info"><div><dt>무엇</dt><dd>바우처 제도를 만들자는 의견에 찬성하는 서명</dd></div><div><dt>결과</dt><dd>서명이 내 활동에 기록돼요</dd></div><div><dt>비용</dt><dd>없음 · 바우처 신청과는 별개</dd></div></dl><button class="w" data-act="수리 바우처 도입 서명">약관 확인 후 서명</button></div>
+</section>
+
+<section id="bank">
+<h2>부품 은행</h2><p>자원을 아끼고 수리비를 낮춰요.</p><dl class="info"><div><dt>신청</dt><dd>버려진 기기에서 분리한 중고 부품을 구매·수령</dd></div><div><dt>순서</dt><dd>구매 → 장바구니 → 약관 동의 → 주문</dd></div><div><dt>확인</dt><dd>내 기기 모델과 맞는 부품인지 먼저 살펴보세요</dd></div></dl>
+<input id="q" placeholder="부품 검색 (예: 키보드)"><div class="cats"><button data-cat="전체" class=on>전체</button><button data-cat="노트북">노트북</button><button data-cat="스마트폰">스마트폰</button><button data-cat="데스크톱·모니터">데스크톱·모니터</button><button data-cat="TV">TV</button><button data-cat="세탁기">세탁기</button><button data-cat="냉장고">냉장고</button><button data-cat="청소기·주방">청소기·주방</button></div><p class="note" id="num"></p><div id="parts"></div>
+<div class="card"><h3>안 쓰는 기기 기증</h3><dl class="info"><div><dt>무엇</dt><dd>안 쓰는 기기를 부품 은행에 무료로 보내기</dd></div><div><dt>결과</dt><dd>쓸 만한 부품은 다른 사람의 수리에 사용</dd></div><div><dt>주의</dt><dd>기증한 기기는 돌려받을 수 없어요</dd></div></dl><label for="dev">기증할 기기 (직접 입력)</label><input id="dev" maxlength="30" autocomplete="off" placeholder="예: 태블릿, 오래된 게임기"><p class="note">기증할 기기를 자유롭게 적어 주세요.</p><p class="note" id="derr" role="alert" hidden>기증할 기기를 적어 주세요.</p><button class="w" id="give">기증 약관 확인</button><p class="note">개인정보는 지우고, 부풀거나 손상된 배터리는 따로 알려 주세요.</p></div>
+</section>
+
+<section id="edu">
+<h2>수리 교육</h2><p>쉽게 버리는 습관을 바꾸고 재활용 인식을 높여요.</p>
+<div class="card"><h3>학교로 찾아가는 수리 교실</h3><dl class="info"><div><dt>대상</dt><dd>수리 수업을 원하는 학교</dd></div><div><dt>내용</dt><dd>전문 기술자 초청, 분해·수리 원리 실습</dd></div><div><dt>결정</dt><dd>일정과 인원을 협의한 뒤 수업 확정</dd></div></dl><button class="w" data-act="학교 수리 교실 신청">약관 확인 후 신청</button></div>
+<div class="card"><h3>지역 수리 카페 체험</h3><dl class="info"><div><dt>대상</dt><dd>직접 고쳐 보고 싶은 누구나</dd></div><div><dt>내용</dt><dd>자원봉사 전문가와 내 고장 난 물건 수리</dd></div><div><dt>비용</dt><dd>참여 무료 · 부품값은 별도</dd></div></dl><button class="w" data-act="수리 카페 체험 신청">약관 확인 후 참여</button></div>
+<div class="card"><h3>자원봉사</h3><dl class="info"><div><dt>대상</dt><dd>수리 기술을 나누고 싶은 사람</dd></div><div><dt>역할</dt><dd>방문객 상담, 수리 방법 안내</dd></div><div><dt>결정</dt><dd>안전 교육을 받은 뒤 활동</dd></div></dl><button class="w" data-act="수리 카페 자원봉사 신청">약관 확인 후 지원</button></div>
+<p class="note">분해 실습은 전원을 끄고 전문가와 함께 하세요.</p>
+</section>
+
+<section id="cart"><h2>장바구니</h2><div id="clist"></div><button class="w sec" id="cback">부품 더 보기</button><h2>구매한 상품</h2><div id="blist"></div></section>
+
+<section id="my"><h2>내 활동</h2><div id="log"></div></section>
+</main>
+<nav><button data-go="home" class="on">홈</button><button data-go="learn">알아보기</button><button data-go="voucher" data-tab="join">참여하기</button><button data-go="my">내 활동</button></nav></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let log=[];try{log=JSON.parse(localStorage.getItem('rewaste'))||[]}catch(e){}
+function draw(){
+$('#log').innerHTML=log.length?log.map(x=>`<div class="row">✓ ${x}</div>`).join(''):'<p>아직 활동이 없어요. 서명이나 신청을 해 보세요.</p>';
+$$('[data-act]').forEach(b=>{if(log.includes(b.dataset.act)){b.disabled=true;b.textContent='완료 ✓'}})}
+function add(t){if(!log.includes(t))log.push(t);try{localStorage.setItem('rewaste',JSON.stringify(log))}catch(e){}draw()}
+function go(id){const j=['voucher','bank','edu'].includes(id);$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$('.sub').hidden=!j;$$('.sub button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));$$('nav button').forEach(b=>b.classList.toggle('on',j?b.dataset.tab==='join':b.dataset.go===id));scrollTo(0,0)}
+function pick(id){$$('#learn article').forEach(a=>a.hidden=a.id!==id);$$('.chips button').forEach(b=>b.classList.toggle('on',b.dataset.jump===id));scrollTo(0,0)}
+$$('[data-jump]').forEach(b=>b.onclick=()=>{go('learn');pick(b.dataset.jump)});pick('l-voucher');
+$$('[data-go]').forEach(e=>e.onclick=()=>go(e.dataset.go));
+$$('[data-act]').forEach(b=>b.onclick=()=>add(b.dataset.act));
+function calc(){const c=+$('#cost').value;$('#res').innerHTML=!(c>0)?'':$('#age').value==='0'?'지원 대상이 아니에요.':(()=>{const s=Math.min(Math.round(c*.3),50000);return `지원 <b>${s.toLocaleString()}원</b> · 내 부담 <b>${(c-s).toLocaleString()}원</b>`})()}
+$('#cost').oninput=$('#age').onchange=calc;
+const P=[["노트북 키보드", "8,000원", "노트북"], ["노트북 화면", "35,000원", "노트북"], ["노트북 충전기", "무료", "노트북"], ["노트북 배터리", "25,000원", "노트북"], ["노트북 SSD 저장장치", "30,000원", "노트북"], ["노트북 메모리(RAM)", "15,000원", "노트북"], ["노트북 냉각팬", "6,000원", "노트북"], ["노트북 터치패드", "9,000원", "노트북"], ["노트북 경첩", "4,000원", "노트북"], ["노트북 스피커", "5,000원", "노트북"], ["노트북 웹캠", "4,000원", "노트북"], ["노트북 메인보드", "45,000원", "노트북"], ["스마트폰 화면", "40,000원", "스마트폰"], ["스마트폰 배터리", "12,000원", "스마트폰"], ["스마트폰 카메라", "7,000원", "스마트폰"], ["스마트폰 충전 단자", "5,000원", "스마트폰"], ["스마트폰 스피커", "3,000원", "스마트폰"], ["스마트폰 뒷면 커버", "4,000원", "스마트폰"], ["스마트폰 전원 버튼", "2,000원", "스마트폰"], ["스마트폰 진동 모터", "2,000원", "스마트폰"], ["스마트폰 유심 트레이", "무료", "스마트폰"], ["그래픽카드", "60,000원", "데스크톱·모니터"], ["파워 서플라이", "20,000원", "데스크톱·모니터"], ["하드디스크", "12,000원", "데스크톱·모니터"], ["CPU 쿨러", "8,000원", "데스크톱·모니터"], ["모니터 받침대", "5,000원", "데스크톱·모니터"], ["전원 케이블", "무료", "데스크톱·모니터"], ["키보드", "5,000원", "데스크톱·모니터"], ["마우스", "3,000원", "데스크톱·모니터"], ["TV 리모컨", "무료", "TV"], ["TV 전원 보드", "22,000원", "TV"], ["TV 메인보드", "30,000원", "TV"], ["TV 스피커", "8,000원", "TV"], ["TV 스탠드", "7,000원", "TV"], ["TV HDMI 케이블", "무료", "TV"], ["세탁기 배수펌프", "12,000원", "세탁기"], ["세탁기 급수 밸브", "8,000원", "세탁기"], ["세탁기 구동 벨트", "6,000원", "세탁기"], ["세탁기 도어 손잡이", "4,000원", "세탁기"], ["세탁기 배수 호스", "2,000원", "세탁기"], ["세탁기 거름망", "무료", "세탁기"], ["냉장고 선반", "5,000원", "냉장고"], ["냉장고 서랍 칸", "6,000원", "냉장고"], ["냉장고 도어 패킹", "9,000원", "냉장고"], ["냉장고 온도 센서", "5,000원", "냉장고"], ["냉장고 냉각팬 모터", "14,000원", "냉장고"], ["청소기 흡입 브러시", "7,000원", "청소기·주방"], ["청소기 필터", "3,000원", "청소기·주방"], ["청소기 배터리", "18,000원", "청소기·주방"], ["전자레인지 회전 접시", "4,000원", "청소기·주방"], ["전기밥솥 내솥", "10,000원", "청소기·주방"], ["전기밥솥 패킹", "3,000원", "청소기·주방"], ["믹서기 용기", "6,000원", "청소기·주방"]];
+function parts(){const q=$('#q').value.trim();const c=$('.cats .on').dataset.cat,l=P.filter(p=>(c==='전체'||p[2]===c)&&p[0].toLowerCase().includes(q.toLowerCase()));$('#num').textContent='부품 '+l.length+'개';$('#parts').innerHTML=l.map(p=>`<div class="row"><span>${p[0]}<br><small>${p[1]}</small></span><button data-p="${p[0]}">신청</button></div>`).join('')||'<p class="row">찾는 부품이 아직 없어요.</p>';
+$$('[data-p]').forEach(b=>{const t=b.dataset.p+' 부품 신청';if(log.includes(t)){b.disabled=true;b.textContent='완료'}b.onclick=()=>{add(t);parts()}})}
+$('#q').oninput=parts;
+$('#give').onclick=()=>{add($('#dev').value+' 기증 신청');$('#give').textContent='신청 완료 ✓'};
+setTimeout(()=>{$('#app').hidden=false;$('#start').classList.add('out');setTimeout(()=>{$('#start').hidden=true},500)},1800);
+draw();parts();
+</script><div id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" hidden><div class="box"></div></div>
+<script>
+const FREE=['비용','결제 금액은 없어요. 이 화면에서는 이름·연락처·결제 정보를 받지 않아요.'];
+const UNDO=['취소','내 활동에서 언제든 취소할 수 있어요.'];
+const TERMS={
+'수리 바우처 도입 서명':['서명 동의',[['목적','전자제품 수리 바우처 제도 도입에 찬성하는 의견을 모아요.'],['의미','서명은 지원금 신청이나 지급 약속이 아니에요.'],FREE,UNDO],'서명하기','서명이 내 활동에 기록됐어요.'],
+part:['구매약관',[['상품','폐전자제품에서 분리해 검사한 중고 부품이에요. 사용 흔적이 있을 수 있어요.'],['호환','신청 전에 기기 제조사와 모델명을 확인해 주세요.'],['교환·환불','불량이거나 안내와 다르면 받은 날부터 7일 안에 요청할 수 있어요.'],['안전','전원을 끄고 교체하고, 어려우면 수리업체나 수리 카페에 맡겨 주세요.'],['결제','이 화면에서는 결제되지 않고, 결제 정보를 받지 않아요.'],['취소','장바구니의 구매한 상품에서 취소할 수 있어요.']],'구매하기','구매한 상품이 장바구니에 저장됐어요.'],
+give:['기증 약관',[['소유','본인 소유이거나 기증 허락을 받은 기기만 보낼 수 있어요.'],['개인정보','보내기 전에 계정에서 로그아웃하고 저장된 자료를 지워 주세요.'],['반환','전달한 기기와 부품은 돌려받을 수 없고, 대가는 없어요.'],['배터리','부풀거나 손상된 배터리는 택배로 보내지 말고 미리 알려 주세요.'],UNDO],'기증 신청하기','기증 신청이 내 활동에 기록됐어요.'],
+'학교 수리 교실 신청':['신청 약관',[['대상','담당 교사의 확인을 받은 학교 단위 신청이에요.'],['일정','일정과 인원은 협의 후 확정돼요.'],['안전','실습은 전문가 지도 아래 전원을 끄고 진행해요.'],FREE,UNDO],'신청하기','수리 교실 신청이 내 활동에 기록됐어요.'],
+'수리 카페 체험 신청':['참여 약관',[['내용','자원봉사자와 함께 직접 고치는 활동이에요.'],['책임','모든 고장이 고쳐지는 것은 아니에요.'],['준비','중요한 자료는 미리 백업해 주세요.'],['안전','부푼 배터리나 연기가 난 기기는 직접 분해하지 않아요.'],FREE,UNDO],'참여 신청하기','체험 신청이 내 활동에 기록됐어요.'],
+'수리 카페 자원봉사 신청':['봉사 약관',[['활동','방문객과 함께 고장을 살피고 수리 방법을 알려요.'],['교육','활동 전에 안전 교육을 받아야 해요.'],['개인정보','방문객 기기의 자료를 허락 없이 보거나 옮기지 않아요.'],FREE,UNDO],'지원하기','자원봉사 지원이 내 활동에 기록됐어요.']};
+function close_(){$('#sheet').hidden=true;document.body.style.overflow=''}
+function save(){try{localStorage.setItem('rewaste',JSON.stringify(log))}catch(e){}draw();parts()}
+function ask(key,record,summary,after){window.lastAsk=record;window.lastKey=key;const [title,list,ok,done]=TERMS[key],box=$('#sheet .box');
+box.innerHTML=`<h2 id="st">${title}</h2><div class="sum">${summary}</div><ul class="terms">${list.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ul>
+<label class="agree"><input type="checkbox" class="ck">[필수] 위 약관을 읽었고 동의해요</label><label class="agree"><input type="checkbox" class="ck">[필수] 신청 내용을 확인했어요</label>
+<button class="w" id="ok" disabled>${ok}</button><button class="w sec" id="no">취소</button>`;
+$('#sheet').hidden=false;$('#sheet').scrollTop=0;document.body.style.overflow='hidden';
+const c=[...box.querySelectorAll('.ck')];c.forEach(x=>x.onchange=()=>$('#ok').disabled=!c.every(y=>y.checked));
+$('#no').onclick=close_;
+$('#ok').onclick=()=>{if(key!=='part')[].concat(record).forEach(r=>{if(!log.includes(r))log.push(r)});if(after)after();save();
+box.innerHTML=`<h2 id="st">완료 ✓</h2><div class="sum">${summary}</div><p>${done}</p><button class="w" id="see">${key==='part'?'구매 내역 보기':'내 활동 보기'}</button><button class="w sec" id="no">닫기</button>`;
+$('#no').onclick=close_;$('#see').onclick=()=>{close_();go(key==='part'?'cart':'my')}}}
+draw=function(){$('#log').innerHTML=log.length?log.map((x,i)=>`<div class="row"><span>${x}</span><button class="sec" data-del="${i}">취소</button></div>`).join(''):'<p>아직 활동이 없어요.</p>';
+$$('[data-del]').forEach(b=>b.onclick=()=>{log.splice(+b.dataset.del,1);save()});
+$$('[data-act]').forEach(b=>{b.dataset.label=b.dataset.label||b.textContent;const d=log.includes(b.dataset.act);b.disabled=d;b.textContent=d?'완료 ✓':b.dataset.label})};
+parts=function(){const q=$('#q').value.trim(),c=$('.cats .on').dataset.cat,l=P.filter(p=>(c==='전체'||p[2]===c)&&p[0].toLowerCase().includes(q.toLowerCase()));$('#num').textContent='부품 '+l.length+'개';$('#parts').innerHTML=l.map(p=>`<div class="row"><span>${p[0]}<br><small>${p[1]}</small></span><button data-p="${p[0]}" data-c="${p[1]}">구매</button></div>`).join('')||'<p class="row">찾는 부품이 아직 없어요.</p>';
+$$('[data-p]').forEach(b=>{const t=b.dataset.p+' 부품 신청';if(log.includes(t)){b.disabled=true;b.textContent='완료'}b.onclick=()=>ask('part',t,`${b.dataset.p} · ${b.dataset.c}`)})};
+$('#q').oninput=parts;
+$$('[data-cat]').forEach(b=>b.onclick=()=>{$$('[data-cat]').forEach(x=>x.classList.toggle('on',x===b));parts()});
+$$('[data-act]').forEach(b=>b.onclick=()=>ask(b.dataset.act,b.dataset.act,b.dataset.act));
+const gl=$('#give').textContent;$('#give').onclick=()=>{const d=$('#dev').value.replace(/[<>&"']/g,'').trim();$('#derr').hidden=!!d;if(!d){$('#dev').focus();return}ask('give',d+' 기증 신청',d+' 기증')};$('#give').textContent=gl;
+$('#dev').addEventListener('input',()=>{$('#derr').hidden=true});
+draw();parts();
+</script><script>
+(()=>{
+const D='#2b2d36',M='#b9bdc9',L='#e3e5ec',B='#196eff',V='#8c2de1',G='#1f8a5b',Y='#e2b23c';
+const r=(x,y,w,h,f,rx=6,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${e}/>`;
+const c=(x,y,R,f,e='')=>`<circle cx="${x}" cy="${y}" r="${R}" fill="${f}" ${e}/>`;
+const p=(d,f='none',s=D,w=6)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const n=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('');
+const fan=()=>r(50,20,100,100,D,12)+c(100,70,42,M)+n(7,i=>`<path d="M100 70Q112 40 130 44Q126 64 100 70Z" fill="${D}" transform="rotate(${i*51.4} 100 70)"/>`)+c(100,70,11,B)+n(4,i=>c(60+(i%2)*80,30+(i>>1)*80,4,L));
+const board=()=>r(35,18,130,104,G,8)+r(72,46,42,42,D,4)+r(122,30,30,16,M,2)+r(122,56,30,8,D,2)+n(5,i=>c(50+i*14,106,5,Y))+n(4,i=>r(46,32+i*14,16,8,L,1))+p('M114 76H146V104M72 58H62V42','none','#7fd1a8',2);
+const gasket=()=>r(38,18,124,104,'none',22,`stroke="${D}" stroke-width="14"`)+r(54,34,92,72,'none',12,`stroke="${M}" stroke-width="4"`);
+const T=[
+['키보드',()=>r(15,35,170,70,D,10)+n(3,y=>n(10,x=>r(23+x*15.5,43+y*15,12,11,L,2)))+r(60,89,80,9,L,2)],
+['화면',()=>r(35,15,130,104,D,8)+r(42,22,116,84,'url(#pg)',3)+p('M85 119L80 132H120L115 119','none',M,5)],
+['충전기',()=>r(35,45,70,55,D,10)+p('M58 45V25M82 45V25','none',M,8)+p('M105 75C150 75 120 120 170 112')+r(164,104,22,15,M,3)],
+['배터리',()=>r(30,40,135,65,D,9)+r(165,58,10,28,M,2)+n(3,i=>r(40+i*40,50,33,45,i<2?B:V,4))+p('M100 58L90 75H104L94 90','none','#fff',4)],
+['SSD',()=>r(45,30,110,80,D,8)+r(58,45,84,34,'url(#pg)',4)+n(12,i=>r(58+i*7,96,4,14,Y,0))],
+['하드디스크',()=>r(48,18,104,108,M,8)+c(100,64,42,L)+c(100,64,12,D)+p('M136 110L108 76','none',D,8)+c(136,110,9,D)],
+['메모리',()=>r(20,45,160,48,G,3)+n(6,i=>r(30+i*25,54,19,24,D,2))+n(28,i=>r(24+i*5.5,93,3,11,Y,0))],
+['쿨',fan],['팬',fan],
+['터치패드',()=>r(45,25,110,90,M,10)+r(52,32,96,62,L,6)+p('M100 94V115M52 96H148','none',D,3)],
+['경첩',()=>[55,120].map(x=>r(x,25,25,45,M,4)+r(x,75,25,45,M,4)+r(x-4,62,33,20,D,6)+c(x+12,38,4,D)+c(x+12,108,4,D)).join('')],
+['스피커',()=>r(55,18,90,108,D,14)+c(100,85,30,M)+c(100,85,14,D)+c(100,39,12,M)],
+['웹캠',()=>r(45,40,110,45,D,22)+c(100,62,17,M)+c(100,62,9,B)+p('M100 85V108M75 112H125','none',D,7)],
+['카메라',()=>r(58,25,84,84,D,18)+c(100,67,30,M)+c(100,67,19,D)+c(93,60,6,B)+p('M100 109V128','none',Y,14)],
+['메인보드',board],['전원 보드',board],
+['충전 단자',()=>r(55,45,90,45,M,20)+r(70,58,60,19,D,9)+p('M75 90V120M100 90V120M125 90V120','none',Y,7)],
+['뒷면 커버',()=>r(62,8,76,126,'url(#pg)',14)+r(70,18,28,38,D,8)+c(84,29,7,M)+c(84,46,7,M)],
+['전원 버튼',()=>r(55,55,90,35,M,8)+r(75,40,50,18,D,8)+p('M70 90V112H130V90','none',Y,6)],
+['진동 모터',()=>c(80,70,34,M)+c(80,70,12,D)+p('M112 70C150 70 135 110 170 108','none','#e5484d',5)+p('M108 84C135 95 135 120 165 122','none',D,5)],
+['유심',()=>r(65,25,70,95,M,12)+p('M80 42H110L122 55V102H80Z',L,D,4)+c(100,14,6,'none',`stroke="${D}" stroke-width="3"`)],
+['그래픽',()=>r(20,35,160,70,D,8)+[68,132].map(x=>c(x,70,27,M)+n(6,i=>p(`M${x} 70l18 -12`,'none',D,5).replace('<path',`<path transform="rotate(${i*60} ${x} 70)"`))+c(x,70,7,V)).join('')+r(45,105,85,12,Y,1)+r(12,28,9,92,M,2)],
+['파워',()=>r(40,30,120,85,M,8)+c(85,72,32,D)+n(3,i=>c(85,72,9+i*9,'none',`stroke="${M}" stroke-width="3"`))+r(130,48,18,24,D,3)+p('M160 90C182 90 170 125 192 122')],
+['받침대',()=>r(88,20,24,90,M,6)+r(75,18,50,30,D,6)+r(45,108,110,16,D,8)],
+['스탠드',()=>p('M70 30L45 115H75M130 30L155 115H125','none',D,12)],
+['케이블',()=>p('M45 40C130 10 180 80 100 80S60 140 155 112','none',D,8)+r(25,28,28,24,M,4)+r(150,100,28,24,M,4)],
+['마우스',()=>r(65,18,70,108,D,35)+p('M100 18V62M65 62H135','none',M,3)+r(94,32,12,22,B,6)],
+['리모컨',()=>r(72,8,56,128,D,16)+c(100,28,8,'#e5484d')+n(4,y=>n(3,x=>c(85+x*15,52+y*17,5,L)))+r(84,116,32,9,M,4)],
+['배수펌프',()=>c(85,75,38,D)+c(85,75,17,M)+r(115,55,55,40,M,8)+r(70,12,30,30,M,4)],
+['급수 밸브',()=>r(60,55,80,45,L,8,`stroke="${D}" stroke-width="4"`)+r(72,25,24,32,B,4)+r(106,25,24,32,V,4)+r(138,65,35,24,M,4)+p('M75 100V120M125 100V120','none',Y,8)],
+['벨트',()=>r(25,40,150,65,'none',32,`stroke="${D}" stroke-width="13"`)+r(37,52,126,41,'none',20,`stroke="${M}" stroke-width="3" stroke-dasharray="4 5"`)],
+['손잡이',()=>p('M45 100V60Q45 35 70 35H130Q155 35 155 60V100','none',M,18)+r(30,98,30,18,D,4)+r(140,98,30,18,D,4)],
+['호스',()=>p('M25 100C55 20 95 20 105 70S150 130 175 45','none',M,20)+p('M25 100C55 20 95 20 105 70S150 130 175 45','none',D,20).replace('stroke-width="20"','stroke-width="20" stroke-dasharray="2 8"').replace('stroke-linecap="round"','stroke-linecap="butt"')],
+['거름망',()=>r(58,20,84,100,L,14,`stroke="${D}" stroke-width="5"`)+n(5,y=>n(4,x=>c(73+x*18,38+y*16,5,D)))],
+['필터',()=>r(50,25,100,90,D,10)+n(9,i=>r(60+i*9.5,35,6,70,L,1))],
+['선반',()=>p('M25 95L55 45H175L145 95Z',L,D,4)+n(5,i=>p(`M${50+i*24} 95l30 -50`,'none',M,3))+r(25,95,120,9,D,2)],
+['서랍',()=>p('M35 55L60 30H180L165 55Z',L,D,3)+p('M35 55H165L150 115H50Z','#cfe0ff',D,4)+p('M165 55L180 30L165 90L150 115Z',M,D,3)+r(80,68,40,9,D,4)],
+['패킹',gasket],
+['센서',()=>r(40,58,45,28,M,14)+p('M85 72C120 72 100 110 150 100')+r(145,86,30,28,'#fff',4,`stroke="${D}" stroke-width="4"`)],
+['브러시',()=>r(30,55,140,38,D,14)+r(85,20,30,38,M,6)+n(22,i=>p(`M${40+i*5.7} 95v22`,'none',V,3))],
+['접시',()=>`<ellipse cx="100" cy="72" rx="80" ry="45" fill="#dbeafe" stroke="${D}" stroke-width="4"/><ellipse cx="100" cy="72" rx="55" ry="29" fill="none" stroke="${M}" stroke-width="4"/>`],
+['내솥',()=>p('M40 45H160L148 115Q100 132 52 115Z',D,D,4)+`<ellipse cx="100" cy="45" rx="60" ry="15" fill="${M}" stroke="${D}" stroke-width="4"/>`],
+['믹서기',()=>p('M60 25H135L122 112H73Z','#dbeafe',D,5)+p('M135 40H158V80L128 88','none',D,8)+r(70,112,55,18,D,4)+r(62,14,71,12,V,4)]];
+const art=name=>{const t=T.find(([k])=>name.includes(k));return t?`<svg viewBox="0 0 200 140" role="img" aria-label="${name} 그림"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${B}"/><stop offset="1" stop-color="${V}"/></linearGradient></defs>${t[1]()}</svg>`:''};
+window.partArt=art;
+const base=parts;
+parts=function(){base();$$('#parts .row').forEach(row=>{const span=row.querySelector('span'),btn=row.querySelector('[data-p]');if(!btn)return;
+const name=btn.dataset.p,b=document.createElement('button');b.className='pname';b.setAttribute('aria-expanded','false');
+b.innerHTML=`${name} <em>그림</em><br><small>${btn.dataset.c}</small>`;span.replaceWith(b);
+b.onclick=()=>{const old=row.nextElementSibling;if(old&&old.classList.contains('shot')){old.remove();b.setAttribute('aria-expanded','false');b.querySelector('em').textContent='그림';return}
+const d=document.createElement('div');d.className='shot';d.innerHTML=art(name);row.after(d);b.setAttribute('aria-expanded','true');b.querySelector('em').textContent='닫기'}})};
+$('#q').oninput=parts;parts();
+})();
+</script>
+<script>
+(()=>{
+const ic=b=>`<svg viewBox="0 0 64 64" fill="none" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+const I={
+'수리 바우처 도입 서명':[ic('<path d="M14 46L40 20l8 8L22 54H14ZM34 26l8 8M10 58H54"/>'),[['종류','서명'],['내용','수리 바우처 제도 도입 찬성'],['비용','없음'],['참고','지원금 신청과 별개']]],
+'학교 수리 교실 신청':[ic('<path d="M8 54V26L32 10l24 16v28ZM26 54V38h12v16"/>'),[['종류','수리 교육'],['내용','전문 기술자 초청, 분해·수리 실습'],['비용','결제 금액 없음'],['다음','일정·인원 협의']]],
+'수리 카페 체험 신청':[ic('<path d="M12 24h32v14a16 16 0 0 1-32 0ZM44 28h4a7 7 0 0 1 0 14h-5M10 58h40M22 16q-4-5 0-10M34 16q-4-5 0-10"/>'),[['종류','수리 카페 체험'],['내용','자원봉사 전문가와 함께 수리'],['비용','참여 무료 · 부품값 별도'],['준비','중요 자료 백업']]],
+'수리 카페 자원봉사 신청':[ic('<path d="M32 55C4 36 10 12 24 14q6 1 8 7 2-6 8-7c14-2 20 22-8 41Z"/>'),[['종류','자원봉사'],['역할','고장 상담, 수리 방법 안내'],['조건','활동 전 안전 교육'],['주의','방문객 자료 보호']]]};
+function info(x){
+if(I[x])return I[x];
+if(x.endsWith(' 부품 신청')){const n=x.slice(0,-6),p=P.find(p=>p[0]===n);return [partArt(n)||ic('<path d="M10 20l22-10 22 10v24L32 54 10 44Z"/>'),[['종류','부품 구매'],['부품',n],['금액',p?p[1]:'-'],['교환·환불','받은 날부터 7일 안'],['확인','기기 제조사·모델명']]]}
+const n=x.replace(' 기증 신청','');return [ic('<path d="M10 26h44v30H10ZM6 16h52v10H6ZM32 16v40M32 16C18 2 12 16 32 16M32 16C46 2 52 16 32 16"/>'),[['종류','기기 기증'],['기기',n],['비용','없음'],['준비','로그아웃 · 자료 삭제'],['주의','반환 불가']]]}
+const base=draw;
+draw=function(){base();$$('#log .row').forEach(row=>{const span=row.querySelector('span'),x=span.textContent,[art,list]=info(x);
+const b=document.createElement('button');b.className='act';b.setAttribute('aria-expanded','false');
+b.innerHTML=`<i>${art}</i><span>${x}<small>그림을 눌러 정보 보기</small></span>`;span.replaceWith(b);
+b.onclick=()=>{const old=row.nextElementSibling;if(old&&old.classList.contains('detail')){old.remove();b.setAttribute('aria-expanded','false');b.querySelector('small').textContent='그림을 눌러 정보 보기';return}
+const d=document.createElement('div');d.className='detail';d.innerHTML='<dl class="info wide">'+list.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl>';row.after(d);b.setAttribute('aria-expanded','true');b.querySelector('small').textContent='닫기'}})};
+draw();
+})();
+</script>
+<script>
+(()=>{
+let cart=[];try{cart=JSON.parse(localStorage.getItem('rewaste-cart'))||[]}catch(e){}
+const price=n=>(P.find(p=>p[0]===n)||[,'무료'])[1], won=s=>+s.replace(/\D/g,'')||0, rec=n=>n+' 부품 신청';
+let bought=[];try{bought=JSON.parse(localStorage.getItem('rewaste-bought'))||[]}catch(e){}
+const keep=()=>{try{localStorage.setItem('rewaste-cart',JSON.stringify(cart));localStorage.setItem('rewaste-bought',JSON.stringify(bought))}catch(e){}};
+// 예전에 내 활동에 저장된 부품 신청은 구매 내역으로 옮김
+log.filter(x=>x.endsWith(' 부품 신청')).forEach(x=>{const n=x.slice(0,-6);if(!bought.includes(n))bought.push(n)});
+for(let i=log.length-1;i>=0;i--)if(log[i].endsWith(' 부품 신청'))log.splice(i,1);
+keep();try{localStorage.setItem('rewaste',JSON.stringify(log))}catch(e){}draw();
+function render(){
+$('#cnum').textContent=cart.length;$('#cnum').hidden=!cart.length;
+const total=cart.reduce((a,n)=>a+won(price(n)),0);
+$('#clist').innerHTML=cart.length?cart.map((n,i)=>`<div class="item"><i>${partArt(n)}</i><span><b>${n}</b><small>${price(n)}</small></span><button class="sec" data-rm="${i}">삭제</button></div>`).join('')+`<div class="total"><span>합계 ${cart.length}개</span><b>${total.toLocaleString()}원</b></div><button class="w" id="order">구매약관 확인 후 주문</button>`:'<p class="empty">장바구니가 비어 있어요.</p>';
+$('#blist').innerHTML=bought.length?bought.map((n,i)=>`<div class="item"><i>${partArt(n)}</i><span><b>${n}</b><small>${price(n)} · 구매 완료</small></span><button class="sec" data-undo="${i}">취소</button></div>`).join(''):'<p class="empty">구매한 상품이 없어요.</p>';
+$$('[data-undo]').forEach(b=>b.onclick=()=>{bought.splice(+b.dataset.undo,1);keep();parts();render()});
+$$('[data-rm]').forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);keep();parts();render()});
+if(cart.length)$('#order').onclick=()=>ask('part',cart.slice(),`${cart.map(n=>`${n} · ${price(n)}`).join('<br>')}<br>합계 ${total.toLocaleString()}원`,()=>{cart.forEach(n=>{if(!bought.includes(n))bought.push(n)});cart=[];keep();parts();render()});
+}
+const base=parts;
+parts=function(){base();$$('#parts [data-p]').forEach(b=>{const n=b.dataset.p;if(bought.includes(n)){b.textContent='구매 완료';b.disabled=true;return}
+const has=cart.includes(n);b.textContent=has?'담김 ✓':'구매';b.classList.toggle('sec',has);
+b.onclick=()=>{if(cart.includes(n)){go('cart')}else{cart.push(n);keep();parts();render()}}})};
+$('#q').oninput=parts;
+$('#cartbtn').onclick=()=>{render();go('cart')};
+$('#cback').onclick=()=>go('bank');
+parts();render();
+})();
+</script>
+<div id="toast" role="status" hidden></div>
+<script>
+(()=>{
+let T={};try{T=JSON.parse(localStorage.getItem('rewaste-time'))||{}}catch(e){}
+const SIGN='수리 바우처 도입 서명', STEPS=['신청 접수','검토 중','승인 완료'], AT=[0,5000,12000];
+const bought=()=>{try{return (JSON.parse(localStorage.getItem('rewaste-bought'))||[]).map(n=>n+' 부품 신청')}catch(e){return []}};
+const stage=k=>{const d=Date.now()-T[k].at;return d>=AT[2]?2:d>=AT[1]?1:0};
+const clock=t=>new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const html=(k,s)=>`<span class="bar">${STEPS.map((n,i)=>`<span class="${i<s||s===2?'done':i===s?'now':''}">${n}</span>`).join('')}</span><span class="when">${s===2?'승인 '+clock(T[k].at+AT[2]):'접수 '+clock(T[k].at)}</span>`;
+let tm;const toast=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tm);tm=setTimeout(()=>t.hidden=true,3500)};
+function put(host,k){if(!host||!T[k])return;let el=host.querySelector(':scope>.trk');
+if(!el){el=document.createElement('span');el.className='trk';host.appendChild(el)}
+const s=stage(k),id=k+s;if(el.dataset.s!==id){el.dataset.s=id;el.innerHTML=html(k,s)}}
+function tick(){
+const keys=[...log.filter(k=>k!==SIGN),...bought()];let changed=false;
+keys.forEach(k=>{if(!T[k]){T[k]={at:Date.now(),told:false};changed=true}
+if(stage(k)===2&&!T[k].told){T[k].told=true;changed=true;toast(k.replace(' 부품 신청',' 주문')+' 승인 완료 ✓')}});
+Object.keys(T).forEach(k=>{if(!keys.includes(k)){delete T[k];changed=true}});
+if(changed){try{localStorage.setItem('rewaste-time',JSON.stringify(T))}catch(e){}}
+// 내 활동
+$$('#log .act').forEach(b=>{const span=b.querySelector(':scope>span'),k=span.firstChild.textContent;put(span,k)});
+// 구매한 상품
+$$('#blist .item').forEach(it=>{const n=it.querySelector('b').textContent,sm=it.querySelector('small');if(sm.textContent.includes(' · 구매 완료'))sm.textContent=sm.textContent.replace(' · 구매 완료','');put(it.querySelector(':scope>span'),n+' 부품 신청')});
+}
+document.addEventListener('click',e=>{if(e.target.id!=='ok')return;setTimeout(()=>{const box=$('#sheet .sum');if(!box||!$('#see'))return;
+const keys=[].concat(window.lastAsk).map(x=>window.lastKey==='part'?x+' 부품 신청':x).filter(x=>x!==SIGN);tick();
+keys.slice().reverse().forEach(k=>{const d=document.createElement('div');d.dataset.k=k;d.className='live';if(keys.length>1){const t=document.createElement('b');t.textContent=k.replace(' 부품 신청','');d.appendChild(t)}box.after(d)});tickAll()},0)});
+const tickAll=()=>{tick();$$('#sheet .live').forEach(d=>put(d,d.dataset.k))};
+setInterval(tickAll,500);tickAll();
+})();
+</script>
+<div id="idle" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 0 1248 600" role="img" aria-label="Re-waste">
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="1100" y2="0"><stop offset="0" stop-color="#196eff"/><stop offset="1" stop-color="#8c2de1"/></linearGradient></defs>
+
+
+<mask id="m" maskUnits="userSpaceOnUse" x="60" y="0" width="1080" height="600"><rect width="2000" height="1000" fill="#fff"/><path transform="translate(100 371.17) scale(0.98594) translate(-100 -372.5)" d="M136.5 318H250V376H136.5Z" fill="#000"/></mask><g mask="url(#m)"><g fill="#0b0b0f" transform="translate(87.48 371.17) scale(0.20191 -0.20191)"><path transform="translate(0 0)" d="M420 0 274 265H233V0H62V702H349Q432 702 490.5 673.0Q549 644 578.0 593.5Q607 543 607 481Q607 411 567.5 356.0Q528 301 451 278L613 0ZM233 386H339Q386 386 409.5 409.0Q433 432 433 474Q433 514 409.5 537.0Q386 560 339 560H233Z"/></g></g><g fill="#0b0b0f" transform="translate(87.48 371.17) scale(0.20191 -0.20191)"><path transform="translate(721.622 0)" d="M585 238H198Q202 186 231.5 158.5Q261 131 304 131Q368 131 393 185H575Q561 130 524.5 86.0Q488 42 433.0 17.0Q378 -8 310 -8Q228 -8 164.0 27.0Q100 62 64.0 127.0Q28 192 28 279Q28 366 63.5 431.0Q99 496 163.0 531.0Q227 566 310 566Q391 566 454.0 532.0Q517 498 552.5 435.0Q588 372 588 288Q588 264 585 238ZM413 333Q413 377 383.0 403.0Q353 429 308 429Q265 429 235.5 404.0Q206 379 199 333Z"/><path transform="translate(1337.6219999999998 0)" d="M492 422V280H52V422Z"/><path transform="translate(1917.6219999999998 0)" d="M863 558 712 0H523L435 362L344 0H156L4 558H175L254 159L348 558H529L624 161L702 558Z"/><path transform="translate(2783.622 0)" d="M274 566Q333 566 377.5 542.0Q422 518 446 479V558H617V0H446V79Q421 40 376.5 16.0Q332 -8 273 -8Q205 -8 149.0 27.5Q93 63 60.5 128.5Q28 194 28 280Q28 366 60.5 431.0Q93 496 149.0 531.0Q205 566 274 566ZM324 417Q273 417 237.5 380.5Q202 344 202 280Q202 216 237.5 178.5Q273 141 324 141Q375 141 410.5 178.0Q446 215 446 279Q446 343 410.5 380.0Q375 417 324 417Z"/><path transform="translate(3462.622 0)" d="M32 183H201Q204 154 228.0 136.0Q252 118 287 118Q319 118 336.5 130.5Q354 143 354 163Q354 187 329.0 198.5Q304 210 248 224Q188 238 148.0 253.5Q108 269 79.0 302.5Q50 336 50 393Q50 441 76.5 480.5Q103 520 154.5 543.0Q206 566 277 566Q382 566 442.5 514.0Q503 462 512 376H354Q350 405 328.5 422.0Q307 439 272 439Q242 439 226.0 427.5Q210 416 210 396Q210 372 235.5 360.0Q261 348 315 336Q377 320 416.0 304.5Q455 289 484.5 254.5Q514 220 515 162Q515 113 487.5 74.5Q460 36 408.5 14.0Q357 -8 289 -8Q216 -8 159.0 17.0Q102 42 69.0 85.5Q36 129 32 183Z"/><path transform="translate(4020.622 0)" d="M373 145V0H286Q193 0 141.0 45.5Q89 91 89 194V416H21V558H89V694H260V558H372V416H260V192Q260 167 272.0 156.0Q284 145 312 145Z"/><path transform="translate(4426.621999999999 0)" d="M585 238H198Q202 186 231.5 158.5Q261 131 304 131Q368 131 393 185H575Q561 130 524.5 86.0Q488 42 433.0 17.0Q378 -8 310 -8Q228 -8 164.0 27.0Q100 62 64.0 127.0Q28 192 28 279Q28 366 63.5 431.0Q99 496 163.0 531.0Q227 566 310 566Q391 566 454.0 532.0Q517 498 552.5 435.0Q588 372 588 288Q588 264 585 238ZM413 333Q413 377 383.0 403.0Q353 429 308 429Q265 429 235.5 404.0Q206 379 199 333Z"/></g><g transform="translate(100 371.17) scale(0.98594) translate(-100 -372.5)"><path fill="#0b0b0f" d="M137 318.2L165 316.5L179 314.6L213.1 332.6L221.2 321.1L232.6 365.8L186.7 370.3L194.8 358.8Z"/></g><path id="loop" fill="none" d="M40 200V143L85 98H1115L1160 143V457L1115 502H85L40 457Z"/><g id="spin" fill="url(#g)"></g></svg></div>
+<style>#idle{position:fixed;inset:0;z-index:11;background:#fff;display:flex;align-items:center;justify-content:center;padding:24px;cursor:pointer}
+#idle svg{width:100%;max-width:380px;height:auto}</style>
+<script>
+(()=>{
+const WAIT=90000,el=document.getElementById('idle');let t;
+const arm=()=>{clearTimeout(t);if(el.hidden)t=setTimeout(()=>el.hidden=false,WAIT)};
+['pointerdown','pointermove','keydown','input','scroll','wheel','touchstart','touchmove'].forEach(n=>addEventListener(n,arm,{capture:true,passive:true}));
+el.addEventListener('click',()=>{el.hidden=true;arm()});
+addEventListener('keydown',()=>{if(!el.hidden){el.hidden=true;arm()}});
+arm();
+})();
+</script>
+<script>
+(()=>{
+// 화살표 두 개가 글자 둘레를 시계 방향으로 순환
+const el=document.getElementById('idle'),loop=document.getElementById('loop'),g=document.getElementById('spin');
+let raf,from;
+const P=loop.getTotalLength(),at=d=>loop.getPointAtLength(((d%P)+P)%P),f=p=>p.x.toFixed(1)+' '+p.y.toFixed(1);
+// 모서리까지의 거리
+const V=[[40,200],[40,143],[85,98],[1115,98],[1160,143],[1160,457],[1115,502],[85,502],[40,457]];
+const corners=V.reduce((a,p,i)=>(i&&a.push(a[i-1]+Math.hypot(p[0]-V[i-1][0],p[1]-V[i-1][1])),a),[0]);
+function arrow(a){
+const L=P/2-270,b=a+L,pts=[at(a)];
+const vs=[];for(let k=-1;k<3;k++)corners.forEach(c=>{const d=c+k*P;if(d>a&&d<b)vs.push(d)});
+vs.sort((x,y)=>x-y).forEach(d=>pts.push(at(d)));pts.push(at(b));
+const o=at(b),q=at(b+40),len=Math.hypot(q.x-o.x,q.y-o.y)||1,ux=(q.x-o.x)/len,uy=(q.y-o.y)/len;
+const head=[{x:o.x-uy*57,y:o.y+ux*57},{x:o.x+ux*90,y:o.y+uy*90},{x:o.x+uy*57,y:o.y-ux*57}];
+return `<path fill="none" stroke="url(#g)" stroke-width="56" stroke-linejoin="miter" d="M${pts.map(f).join('L')}"/><path d="M${head.map(f).join('L')}Z"/>`}
+function frame(t){from??=t;const s=((t-from)/4000%1)*P; /* 한 바퀴 안의 위치 */g.innerHTML=arrow(s)+arrow(s+P/2);raf=requestAnimationFrame(frame)}
+new MutationObserver(()=>{cancelAnimationFrame(raf);from=undefined;if(!el.hidden)raf=requestAnimationFrame(frame)}).observe(el,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>e.value,was={},t={},L=new Promise(r=>document.readyState==='loading'?addEventListener('DOMContentLoaded',r):r()).then(()=>document.querySelectorAll('input,select').forEach(e=>was[e.id]=v(e)));addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,v($(i))])}))},true);h?.ready(async d=>{await L;d._?.forEach(([i,b])=>{const e=$(i);if(e){e.value=b;for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))}})})</script></body></html>
